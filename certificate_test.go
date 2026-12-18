@@ -171,6 +171,12 @@ func TestIsCa(t *testing.T) {
 	input3 := Certificate{Subject: "CN=EndEntity", Issuer: &input2}
 	got, err = input3.X509Certificate()
 	assert.Nil(t, err)
+	assert.Equal(t, x509.KeyUsageDigitalSignature|x509.KeyUsageKeyAgreement, got.KeyUsage)
+	assert.Equal(t, false, got.IsCA)
+
+	input6 := Certificate{Subject: "CN=RSAEndEntity", KeyType: KeyTypeRSA, Issuer: &input2}
+	got, err = input6.X509Certificate()
+	assert.Nil(t, err)
 	assert.Equal(t, x509.KeyUsageDigitalSignature|x509.KeyUsageKeyEncipherment, got.KeyUsage)
 	assert.Equal(t, false, got.IsCA)
 
