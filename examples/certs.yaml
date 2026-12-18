@@ -18,7 +18,6 @@ sans:
 subject: cn=selfsigned-server
 ca: false
 key_usages:
-- KeyEncipherment
 - DigitalSignature
 ---
 subject: cn=fixedtime
